@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Новый чат — Mistral</title>
 <style>
 :root{color-scheme:light;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--page:#fff;--sidebar:#f9f9f9;--surface:#fff;--soft:#f4f4f4;--text:#252525;--muted:#777;--stroke:#e8e8e8;--green:#10a37f;--ease:cubic-bezier(.2,0,0,1)}
@@ -126,6 +126,7 @@ body[data-bubbles=round] .message.user{border-radius:22px}body[data-bubbles=soft
 body[data-density=compact] #messages{gap:14px}
 @media(max-width:720px){.sidebar{width:270px;transform:translateX(-100%)}.sidebar.collapsed{width:270px}.sidebar.open{transform:none}.main,.sidebar.collapsed+.backdrop+.main{width:100%;margin-left:0}.mobile-menu{display:inline-flex}.topbar{padding:0 12px}.chat-area{padding:0 16px}.message{max-width:90%}.backdrop.visible{display:block}.suggestion{width:210px;min-height:78px;padding:12px 12px 12px 56px}.suggestion::before{left:12px}}
 @media(max-width:420px){.model-trigger small{display:none}}
+@media(max-width:720px){input:not([type=range]),select,textarea{font-size:16px!important}}
 </style>
 </head>
 <body data-theme="system">
