@@ -430,7 +430,7 @@ function setStatus(m, err = false, warn = false) {
 }
 function getApiKeyError() {
   const v = apiKeyInput.value.trim();
-  return !v || /^[A-Za-z0-9_-]+$/.test(v) ? "" : "В ключе есть лишние символы. Проверьте раскладку: ключ состоит из латинских букв, цифр, «_» и «-».";
+  return v ? "" : "";
 }
 function updateConnection() {
   const provider = PROVIDERS[providerSelect.value];
@@ -445,6 +445,7 @@ function updateConnection() {
   keyEntry.classList.add(err ? "invalid" : keyState);
   testKeyButton.disabled = !has;
   modelLabel.textContent = modelSelect.selectedOptions[0]?.text || "";
+  $(".model-trigger").firstChild.nextSibling.textContent = provider.name;
 }
 function setKeyFeedback(state, msg) {
   keyState = state; keyFeedback.dataset.state = state; keyFeedback.textContent = msg;
@@ -666,21 +667,27 @@ async function loadChat(id) {
   const c = chats.find((x) => x.id === id);
   if (!c || busy) return;
   currentId = id;
-  conversation.length = 0; conversation.push(...c.messages.map((m) => ({ ...m })));
-  messagesEl.replaceChildren(); setStatus("");
+  conversation.length = 0;
+  conversation.push(...c.messages.map((m) => ({ ...m })));
+  messagesEl.replaceChildren();
+  setStatus("");
   for (const m of conversation) {
     if (m.role === "user") addMessage("user", m.content);
     else await renderAssistantAnswer(addMessage("assistant", m.content).querySelector(".assistant-copy"), m.content);
   }
-  renderHistory(); closeOverlays();
+  renderHistory();
+  closeOverlays();
 }
 function resetChat() {
   currentId = null;
   conversation.length = 0;
   messagesEl.replaceChildren(welcomeEl);
   setStatus(""); questionInput.value = ""; questionInput.style.height = "auto";
-  updateConnection(); closeOverlays(); questionInput.focus();
-  renderHistory(); animateWelcome();
+  updateConnection();
+  closeOverlays();
+  questionInput.focus();
+  renderHistory();
+  animateWelcome();
 }
 renderHistory();
 
@@ -731,7 +738,8 @@ chatForm.addEventListener("submit", async (event) => {
   }
   if (keyState !== "valid") {
     setPanelVisible(settingsPanel, true);
-    if (!(await validateApiKey())) return;
+    const checked = await validateApiKey();
+    if (!checked && keyState === "invalid") return;
   }
   welcomeEl.remove();
   conversation.push({ role: "user", content });
